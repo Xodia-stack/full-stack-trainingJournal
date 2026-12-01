@@ -18,19 +18,30 @@ router.get("/", async (req, res) => {
   res.json(rows);
 });
 
-// GET /api/workouts/:id → une séance
+// GET /api/workouts/:id → une séance, avec la liste de ses exercices
 router.get("/:id", async (req, res) => {
-  const { rows } = await pool.query(
+  const workoutResult = await pool.query(
     `SELECT id, to_char(workout_date, 'YYYY-MM-DD') AS workout_date, notes
      FROM workouts
      WHERE id = $1`,
     [req.params.id],
   );
 
-  if (rows.length === 0) {
+  if (workoutResult.rows.length === 0) {
     return res.status(404).json({ error: "Séance introuvable" });
   }
-  res.json(rows[0]);
+
+  const exercisesResult = await pool.query(
+    `SELECT e.id AS exercise_id, e.name, e.muscle_group,
+            we.sets, we.reps, we.weight::float AS weight
+     FROM workout_exercises we
+     JOIN exercises e ON e.id = we.exercise_id
+     WHERE we.workout_id = $1
+     ORDER BY e.name`,
+    [req.params.id],
+  );
+
+  res.json({ ...workoutResult.rows[0], exercises: exercisesResult.rows });
 });
 
 // POST /api/workouts → créer une séance
@@ -95,6 +106,44 @@ router.delete("/:id", async (req, res) => {
     return res.status(404).json({ error: "Séance introuvable" });
   }
   res.sendStatus(204);
+});
+
+// POST /api/workouts/:id/exercises → ajouter un exercice à la séance
+router.post("/:id/exercises", async (req, res) => {
+  const { exercise_id, sets, reps, weight } = req.body;
+
+  if (!exercise_id || !sets || !reps) {
+    return res
+      .status(400)
+      .json({ error: "Exercice, séries et répétitions sont obligatoires" });
+  }
+
+  try {
+    const { rows } = await pool.query(
+      `INSERT INTO workout_exercises (workout_id, exercise_id, sets, reps, weight)
+       VALUES ($1, $2, $3, $4, $5)
+       RETURNING workout_id, exercise_id, sets, reps, weight::float AS weight`,
+      [req.params.id, exercise_id, sets, reps, weight ?? null],
+    );
+    res.status(201).json(rows[0]);
+  } catch (err) {
+    if (err.code === "23505") {
+      return res
+        .status(409)
+        .json({ error: "Cet exercice est déjà dans la séance" });
+    }
+    if (err.code === "23503") {
+      return res.status(404).json({ error: "Séance ou exercice introuvable" });
+    }
+    if (err.code === "23514") {
+      return res
+        .status(400)
+        .json({
+          error: "Séries, répétitions et charge doivent être positives",
+        });
+    }
+    throw err;
+  }
 });
 
 export default router;
