@@ -136,14 +136,58 @@ router.post("/:id/exercises", async (req, res) => {
       return res.status(404).json({ error: "Séance ou exercice introuvable" });
     }
     if (err.code === "23514") {
-      return res
-        .status(400)
-        .json({
-          error: "Séries, répétitions et charge doivent être positives",
-        });
+      return res.status(400).json({
+        error: "Séries, répétitions et charge doivent être positives",
+      });
     }
     throw err;
   }
+});
+
+// PUT /api/workouts/:id/exercises/:exerciseId → modifier séries / répétitions / charge
+router.put("/:id/exercises/:exerciseId", async (req, res) => {
+  const { sets, reps, weight } = req.body;
+
+  if (!sets || !reps) {
+    return res
+      .status(400)
+      .json({ error: "Séries et répétitions sont obligatoires" });
+  }
+
+  try {
+    const { rows } = await pool.query(
+      `UPDATE workout_exercises
+       SET sets = $1, reps = $2, weight = $3
+       WHERE workout_id = $4 AND exercise_id = $5
+       RETURNING workout_id, exercise_id, sets, reps, weight::float AS weight`,
+      [sets, reps, weight ?? null, req.params.id, req.params.exerciseId],
+    );
+
+    if (rows.length === 0) {
+      return res.status(404).json({ error: "Exercice absent de cette séance" });
+    }
+    res.json(rows[0]);
+  } catch (err) {
+    if (err.code === "23514") {
+      return res.status(400).json({
+        error: "Séries, répétitions et charge doivent être positives",
+      });
+    }
+    throw err;
+  }
+});
+
+// DELETE /api/workouts/:id/exercises/:exerciseId → retirer un exercice de la séance
+router.delete("/:id/exercises/:exerciseId", async (req, res) => {
+  const { rowCount } = await pool.query(
+    "DELETE FROM workout_exercises WHERE workout_id = $1 AND exercise_id = $2",
+    [req.params.id, req.params.exerciseId],
+  );
+
+  if (rowCount === 0) {
+    return res.status(404).json({ error: "Exercice absent de cette séance" });
+  }
+  res.sendStatus(204);
 });
 
 export default router;
