@@ -1,0 +1,58 @@
+/* ============================================
+   VARIABLES : la charte graphique en code
+   On écrit chaque valeur UNE seule fois ici,
+   puis on l'utilise partout avec var(--nom).
+   ============================================ */
+
+:root {
+  /* ---------- Couleurs ---------- */
+  --color-primary: #c2410c; /* orange : boutons principaux, liens actifs */
+  --color-primary-hover: #9a3412; /* orange foncé : survol */
+  --color-primary-light: #ffedd5; /* orange pâle : badges, fonds légers */
+  --color-secondary: #1e293b; /* bleu nuit : header, éléments forts */
+
+  --color-text: #1f2933; /* texte principal */
+  --color-text-muted: #5b6573; /* texte secondaire, légendes */
+  --color-text-inverse: #ffffff; /* texte sur fond foncé */
+
+  --color-bg: #ffffff; /* fond de page */
+  --color-surface: #f4f5f7; /* fond des cartes et panneaux */
+  --color-border: #d9dde3; /* bordures */
+
+  --color-success: #15803d; /* message de réussite */
+  --color-error: #b91c1c; /* message d'erreur, bouton supprimer */
+  --color-error-light: #fdecec; /* fond des messages d'erreur */
+
+  /* ---------- Typographie ---------- */
+  --font-title: "Barlow Condensed", "Arial Narrow", sans-serif;
+  --font-body: "Inter", system-ui, sans-serif;
+
+  --font-size-sm: 0.875rem; /* 14px : légendes, badges */
+  --font-size-md: 1rem; /* 16px : texte courant */
+  --font-size-lg: 1.375rem; /* 22px : titres de cartes (h3) */
+  --font-size-xl: 1.75rem; /* 28px : titres de sections (h2) */
+  --font-size-xxl: 2.5rem; /* 40px : titres de pages (h1) */
+
+  --font-weight-regular: 400;
+  --font-weight-bold: 600;
+  --line-height: 1.6;
+
+  /* ---------- Espacements (base 4px) ---------- */
+  --space-xs: 0.25rem; /* 4px */
+  --space-sm: 0.5rem; /* 8px */
+  --space-md: 1rem; /* 16px */
+  --space-lg: 1.5rem; /* 24px */
+  --space-xl: 2rem; /* 32px */
+  --space-xxl: 3rem; /* 48px */
+
+  /* ---------- Arrondis ---------- */
+  --radius-sm: 6px; /* champs de formulaire */
+  --radius-md: 8px; /* boutons */
+  --radius-lg: 12px; /* cartes */
+  --radius-full: 999px; /* badges, éléments ronds */
+
+  /* ---------- Divers ---------- */
+  --shadow: 0 2px 8px rgb(0 0 0 / 0.08);
+  --transition: 0.2s ease;
+  --container-width: 1200px;
+}

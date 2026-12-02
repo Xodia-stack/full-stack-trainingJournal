@@ -1,0 +1,69 @@
+/* ============================================
+   RESET : remettre les navigateurs à zéro
+   Chaque navigateur a ses propres styles par défaut (marges, tailles…).
+   On les efface pour partir d'une base identique partout.
+   ============================================ */
+
+/* 1. La largeur d'un élément inclut son padding et sa bordure */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+/* 2. Supprimer les marges par défaut */
+* {
+  margin: 0;
+}
+
+/* 3. Le body prend au moins toute la hauteur de l'écran */
+body {
+  min-height: 100vh;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* 4. Les images ne débordent jamais de leur conteneur */
+img,
+picture,
+svg {
+  display: block;
+  max-width: 100%;
+}
+
+/* 5. Les champs de formulaire héritent de la police de la page */
+input,
+button,
+textarea,
+select {
+  font: inherit;
+  color: inherit;
+}
+
+/* 6. Les boutons n'ont plus de style imposé par le navigateur */
+button {
+  background: none;
+  border: none;
+  padding: 0;
+  cursor: pointer;
+}
+
+/* 7. Les longs mots ne cassent pas la mise en page */
+p,
+h1,
+h2,
+h3,
+h4 {
+  overflow-wrap: break-word;
+}
+
+/* 8. Les listes avec une classe n'ont plus de puces ni de retrait */
+ul[class],
+ol[class] {
+  list-style: none;
+  padding: 0;
+}
+
+/* 9. Les tableaux n'ont pas de double bordure */
+table {
+  border-collapse: collapse;
+}
