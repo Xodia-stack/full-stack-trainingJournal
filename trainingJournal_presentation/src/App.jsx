@@ -1,24 +1,27 @@
-import { useEffect, useState } from "react";
+import { Routes, Route, Link } from "react-router";
+import WorkoutsPage from "./pages/WorkoutsPage.jsx";
+import NewWorkoutPage from "./pages/NewWorkoutPage.jsx";
+import WorkoutDetailPage from "./pages/WorkoutDetailPage.jsx";
+import ExercisesPage from "./pages/ExercisesPage.jsx";
 
 function App() {
-  const [exercices, setExercices] = useState([]);
-
-  useEffect(() => {
-    fetch("http://localhost:3310/api/exercices")
-      .then((res) => res.json())
-      .then((data) => setExercices(data))
-      .catch((err) => console.error(err));
-  }, []);
-
   return (
-    <main>
-      <h1>Training Journal</h1>
-      <ul>
-        {exercices.map((ex) => (
-          <li key={ex.id}>{ex.name}</li>
-        ))}
-      </ul>
-    </main>
+    <>
+      {/* Navigation provisoire, pour tester (elle ira dans le Layout à l'étape F2) */}
+      <nav>
+        <Link to="/">Séances</Link> | <Link to="/workouts/new">Nouvelle</Link> |{" "}
+        <Link to="/workouts/1">Séance 1</Link> |{" "}
+        <Link to="/exercises">Exercices</Link>
+      </nav>
+
+      <Routes>
+        <Route path="/" element={<WorkoutsPage />} />
+        <Route path="/workouts/new" element={<NewWorkoutPage />} />
+        <Route path="/workouts/:id" element={<WorkoutDetailPage />} />
+        <Route path="/exercises" element={<ExercisesPage />} />
+        <Route path="*" element={<p>Page introuvable</p>} />
+      </Routes>
+    </>
   );
 }
 
