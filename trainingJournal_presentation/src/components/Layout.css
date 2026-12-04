@@ -1,0 +1,93 @@
+/* Le contenu ne dépasse jamais 1200px et reste centré */
+.container {
+  width: min(var(--container-width), 100% - 2 * var(--space-md));
+  margin-inline: auto;
+}
+
+/* ---------- Header ---------- */
+.header {
+  background-color: var(--color-surface);
+  border-bottom: 1px solid var(--color-border);
+}
+
+.header__inner {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  min-height: 72px;
+}
+
+.logo {
+  display: flex;
+  align-items: center;
+  gap: var(--space-sm);
+  font-family: var(--font-title);
+  font-size: var(--font-size-lg);
+  font-weight: var(--font-weight-bold);
+  color: var(--color-text);
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.logo__icon {
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  border-radius: var(--radius-full);
+  background-color: var(--color-primary);
+  color: var(--color-text-inverse);
+  font-size: var(--font-size-sm);
+}
+
+/* ---------- Navigation ---------- */
+.nav {
+  display: flex;
+  gap: var(--space-lg);
+}
+
+.nav__link {
+  padding-block: var(--space-xs);
+  border-bottom: 3px solid transparent;
+  color: var(--color-text);
+  text-decoration: none;
+  transition:
+    color var(--transition),
+    border-color var(--transition);
+}
+
+.nav__link:hover {
+  color: var(--color-primary);
+}
+
+/* NavLink ajoute automatiquement la classe "active" sur le lien de la page en cours */
+.nav__link.active {
+  font-weight: var(--font-weight-bold);
+  color: var(--color-primary);
+  border-bottom-color: var(--color-primary);
+}
+
+/* ---------- Contenu ---------- */
+.main {
+  flex: 1;
+  padding-block: var(--space-xl) var(--space-xxl);
+}
+
+/* ---------- Footer ---------- */
+.footer {
+  background-color: var(--color-surface);
+  border-top: 1px solid var(--color-border);
+  font-size: var(--font-size-sm);
+  color: var(--color-text-muted);
+}
+
+.footer__inner {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  min-height: 56px;
+}
+
+.footer a {
+  color: inherit;
+}
